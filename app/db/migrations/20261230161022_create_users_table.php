@@ -28,8 +28,9 @@ final class CreateUsersTable extends AbstractMigration
             ->addColumn('banner_image','string',['limit' => 255,'null' => true])
             ->addColumn('city','string',['limit' => 45,'null' => true])
             ->addColumn('user_type','string',['null' => false])
-            ->addColumn('created_at','datetime',['null' => false])
+            ->addColumn('created_at','datetime',['default' => 'CURRENT_TIMESTAMP','null' => false])
             ->addIndex(['email'], ['unique' => true])
+            ->addIndex(['username'], ['unique' => true])
             ->create();
     }
 }
